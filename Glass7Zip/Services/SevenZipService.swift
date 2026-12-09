@@ -221,146 +221,27 @@ actor SevenZipService {
         guard let binary = Self.resolveBinary() else { throw SevenZipError.binaryNotFound }
         LogStore.app.post(.info, Self.redactedCommand(arguments: arguments), source: "7zz")
 
-        // Commands without progress run directly through ProcessKit's Shell.run.
-        guard let progress else {
-            var options = Shell.Options()
-            options.directory = currentDirectory
-            let output = try await Shell.run(binary.path, arguments, options: options)
-            return try Self.interpret(
-                status: output.status,
-                stdout: output.text,
-                stderr: output.errorText,
-                passwordGiven: password != nil
-            )
+        var options = Shell.Options()
+        options.directory = currentDirectory
+        let effectiveArguments: [String]
+        if let progress {
+            // 7zz -bsp1 redraws progress using '\b' backspaces; ProcessKit's onChunk
+            // streams raw chunks live while keepsLast bounds memory usage.
+            let scanner = PercentScanner(progress: progress)
+            options.keepsLast = 64 * 1024
+            options.onChunk = { chunk in scanner.feed(chunk) }
+            effectiveArguments = ["-bsp1", "-bso0"] + arguments
+        } else {
+            effectiveArguments = arguments
         }
 
-        // 7zz -bsp1 redraws progress using '\b' backspaces (no '\r' or '\n'),
-        // so we scan raw stdout chunks without retaining stdout in memory.
-        let handle = CancelHandle()
-        let result = try await withTaskCancellationHandler {
-            try await withCheckedThrowingContinuation { continuation in
-                do {
-                    let processRun = try ProgressProcessRun.start(
-                        binary: binary,
-                        arguments: ["-bsp1", "-bso0"] + arguments,
-                        currentDirectory: currentDirectory,
-                        progress: progress
-                    ) { continuation.resume(with: $0) }
-                    handle.attach(processRun)
-                } catch {
-                    continuation.resume(throwing: error)
-                }
-            }
-        } onCancel: {
-            handle.cancel()
-        }
+        let output = try await Shell.run(binary.path, effectiveArguments, options: options)
         return try Self.interpret(
-            status: result.status,
-            stdout: "",
-            stderr: result.stderr,
+            status: output.status,
+            stdout: progress == nil ? output.text : "",
+            stderr: output.errorText,
             passwordGiven: password != nil
         )
-    }
-}
-
-/// Lightweight streaming runner for `7zz -bsp1 -bso0` progress output.
-/// Discards stdout bytes after scanning for `NN%` so huge archives use O(1) RAM.
-private final class ProgressProcessRun: @unchecked Sendable {
-    struct Outcome: Sendable {
-        let status: Int32
-        let stderr: String
-    }
-
-    private let process = Process()
-    private let lock = NSLock()
-    private var cancelled = false
-
-    @discardableResult
-    static func start(
-        binary: URL,
-        arguments: [String],
-        currentDirectory: URL?,
-        progress: @escaping SevenZipProgress,
-        completion: @escaping @Sendable (Result<Outcome, Error>) -> Void
-    ) throws -> ProgressProcessRun {
-        let run = ProgressProcessRun()
-        let process = run.process
-        process.executableURL = binary
-        process.arguments = arguments
-        if let currentDirectory {
-            process.currentDirectoryURL = currentDirectory
-        }
-        process.standardInput = FileHandle.nullDevice
-
-        let stdoutPipe = Pipe()
-        let stderrPipe = Pipe()
-        process.standardOutput = stdoutPipe
-        process.standardError = stderrPipe
-
-        let scanner = PercentScanner(progress: progress)
-        let stderrBuffer = BoundedBuffer(limit: 64 * 1024)
-        let group = DispatchGroup()
-
-        group.enter()
-        process.terminationHandler = { _ in group.leave() }
-
-        try process.run()
-
-        group.enter()
-        DispatchQueue.global(qos: .userInitiated).async {
-            let reader = stdoutPipe.fileHandleForReading
-            while true {
-                let isEmpty = autoreleasepool { () -> Bool in
-                    let data = reader.availableData
-                    if data.isEmpty { return true }
-                    scanner.feed(data)
-                    return false
-                }
-                if isEmpty { break }
-            }
-            group.leave()
-        }
-
-        group.enter()
-        DispatchQueue.global(qos: .userInitiated).async {
-            let reader = stderrPipe.fileHandleForReading
-            while true {
-                let isEmpty = autoreleasepool { () -> Bool in
-                    let data = reader.availableData
-                    if data.isEmpty { return true }
-                    stderrBuffer.append(data)
-                    return false
-                }
-                if isEmpty { break }
-            }
-            group.leave()
-        }
-
-        group.notify(queue: .global(qos: .userInitiated)) {
-            run.lock.lock()
-            let wasCancelled = run.cancelled
-            run.lock.unlock()
-            if wasCancelled {
-                completion(.failure(CancellationError()))
-            } else {
-                completion(.success(Outcome(status: process.terminationStatus, stderr: stderrBuffer.string)))
-            }
-        }
-        return run
-    }
-
-    func cancel() {
-        lock.lock()
-        cancelled = true
-        lock.unlock()
-        guard process.isRunning else { return }
-        let pid = process.processIdentifier
-        process.terminate()
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + .seconds(2)) { [process] in
-            if process.isRunning {
-                kill(pid, SIGKILL)
-            }
-        }
     }
 }
 
@@ -397,54 +278,6 @@ private final class PercentScanner: @unchecked Sendable {
             reportedPercent = found
             progress(found)
         }
-    }
-}
-
-private final class BoundedBuffer: @unchecked Sendable {
-    private let lock = NSLock()
-    private var storage = Data()
-    private let limit: Int
-
-    init(limit: Int) {
-        self.limit = limit
-    }
-
-    func append(_ data: Data) {
-        lock.lock()
-        storage.append(data)
-        if storage.count > limit {
-            storage.removeFirst(storage.count - limit)
-        }
-        lock.unlock()
-    }
-
-    var string: String {
-        lock.lock()
-        defer { lock.unlock() }
-        return String(decoding: storage, as: UTF8.self)
-    }
-}
-
-/// Lets the cancellation handler reach a run that may not have started yet.
-private final class CancelHandle: @unchecked Sendable {
-    private let lock = NSLock()
-    private var run: ProgressProcessRun?
-    private var cancelled = false
-
-    func attach(_ run: ProgressProcessRun) {
-        lock.lock()
-        self.run = run
-        let cancelNow = cancelled
-        lock.unlock()
-        if cancelNow { run.cancel() }
-    }
-
-    func cancel() {
-        lock.lock()
-        cancelled = true
-        let run = self.run
-        lock.unlock()
-        run?.cancel()
     }
 }
 

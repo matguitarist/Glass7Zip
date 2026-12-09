@@ -31,7 +31,7 @@ archiveUTIs: &archiveUTIs
 packages:
   ProcessKit:
     url: https://github.com/matguitarist/ProcessKit
-    from: 0.2.2
+    from: 0.2.3
   LogKit:
     url: https://github.com/matguitarist/LogKit
     from: 0.6.0

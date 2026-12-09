@@ -239,7 +239,16 @@ find "$app/Contents" -type d \( -name '*.app' -o -name '*.xpc' -o -name '*.frame
   | awk -F/ '{ print NF "\t" $0 }' | sort -rn | cut -f2- \
   | while IFS= read -r bundle; do
       # A resource bundle with no code (SwiftPM makes these) has nothing to sign.
-      if [[ $bundle != *.bundle || -d $bundle/Contents/MacOS ]]; then
+      if [[ $bundle == *.appex ]]; then
+        # App extensions keep their entitlements (e.g. App Sandbox), minus get-task-allow which notarization refuses.
+        ext_ent="$work/ext-entitlements.plist"
+        if codesign -d --entitlements - --xml "$bundle" >"$ext_ent" 2>/dev/null && [[ -s $ext_ent ]]; then
+          /usr/libexec/PlistBuddy -c "Delete :com.apple.security.get-task-allow" "$ext_ent" >/dev/null 2>&1 || true
+          sign --entitlements "$ext_ent" "$bundle"
+        else
+          sign "$bundle"
+        fi
+      elif [[ $bundle != *.bundle || -d $bundle/Contents/MacOS ]]; then
         sign --preserve-metadata=entitlements "$bundle"
       fi
     done
