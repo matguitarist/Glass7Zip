@@ -4,6 +4,8 @@
 
 Un gestionnaire et éditeur d’archives natif pour macOS 26, conçu avec SwiftUI, Liquid Glass, le glisser-déposer AppKit (`NSFilePromiseProvider`) et un binaire `7zz` intégré — accompagné d’une extension Coup d’œil dans le bac à sable reposant sur `libarchive`.
 
+**[Télécharger Glass7Zip.dmg (dernière version)](https://github.com/matguitarist/Glass7Zip/releases/latest/download/Glass7Zip.dmg)**
+
 ## Fonctionnalités
 
 - **Explorer et modifier** : ouvrez les archives `.7z`, `.zip`, `.zipx`, `.rar`, `.tar`, `.gz`, `.tgz`, `.bz2` et `.xz`. Ajoutez des fichiers (dans le sous-dossier courant), créez des dossiers ou fichiers, renommez et supprimez directement dans les archives `.7z`, `.zip` et `.tar`.

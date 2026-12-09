@@ -8,6 +8,8 @@ settings:
   base:
     SWIFT_VERSION: 6.0
     MACOSX_DEPLOYMENT_TARGET: "26.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "0"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: 434NVXAGUS
     CODE_SIGNING_REQUIRED: "YES"
@@ -57,13 +59,13 @@ targets:
       properties:
         CFBundleDisplayName: Glass7Zip
         CFBundleName: Glass7Zip
-        CFBundleShortVersionString: "1.0.0"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
         NSHumanReadableCopyright: ""
         LSMinimumSystemVersion: "26.0"
-        SUFeedURL: https://matguitarist.github.io/Glass7Zip/appcast.xml
-        SUPublicEDKey: __SPARKLE_PUBLIC_KEY__
+        SUFeedURL: https://github.com/matguitarist/Glass7Zip/releases/latest/download/appcast.xml
+        SUPublicEDKey: 7UISfCU4kieIQPzXvDFd4/uLPZVqcKWX5LkBR8f2E5o=
         CFBundleDocumentTypes:
           - CFBundleTypeName: Compressed Archive
             CFBundleTypeRole: Editor

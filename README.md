@@ -4,6 +4,8 @@
 
 A native macOS 26 archive browser and editor built with SwiftUI, Liquid Glass, AppKit drag-and-drop file promises, and an embedded `7zz` binary — plus a sandboxed Quick Look extension powered by macOS's `libarchive`.
 
+**[Download Glass7Zip.dmg (Latest Release)](https://github.com/matguitarist/Glass7Zip/releases/latest/download/Glass7Zip.dmg)**
+
 ## Features
 
 - **Browse & Edit**: Open `.7z`, `.zip`, `.zipx`, `.rar`, `.tar`, `.gz`, `.tgz`, `.bz2`, and `.xz` archives. Add files (into the current subfolder), create folders/files, rename, and delete in place for `.7z`, `.zip`, and `.tar`.
