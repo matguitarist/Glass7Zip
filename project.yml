@@ -15,6 +15,9 @@ settings:
     CODE_SIGNING_REQUIRED: "YES"
     CODE_SIGNING_ALLOWED: "YES"
     ENABLE_HARDENED_RUNTIME: "YES"
+  configs:
+    Release:
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: "NO"
 archiveUTIs: &archiveUTIs
   - org.7-zip.7-zip-archive
   - public.zip-archive
