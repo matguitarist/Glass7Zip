@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+dist/
+DerivedData/
+*.xcresult
+Glass7Zip.xcodeproj/xcuserdata/
+Glass7Zip.xcodeproj/project.xcworkspace/xcuserdata/
+Glass7Zip.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved

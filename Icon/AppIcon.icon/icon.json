@@ -1,0 +1,41 @@
+{
+  "fill" : {
+    "automatic-gradient" : "srgb:0.16000,0.38000,0.88000,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "pull.svg",
+          "name" : "pull"
+        },
+        {
+          "glass" : true,
+          "image-name" : "teeth.svg",
+          "name" : "teeth",
+          "opacity" : 0.85
+        },
+        {
+          "glass" : true,
+          "image-name" : "box.svg",
+          "name" : "box",
+          "opacity" : 0.55
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.45
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}

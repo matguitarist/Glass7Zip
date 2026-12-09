@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Zipper slider & pull tab with center cutout (evenodd) -->
+  <path fill-rule="evenodd" fill="#FFFFFF" d="
+    M 464 360
+    H 560
+    A 36 36 0 0 1 596 396
+    V 476
+    A 24 24 0 0 1 572 500
+    H 560
+    V 516
+    H 576
+    A 36 36 0 0 1 612 552
+    V 648
+    A 100 100 0 0 1 412 648
+    V 552
+    A 36 36 0 0 1 448 516
+    H 464
+    V 500
+    H 452
+    A 24 24 0 0 1 428 476
+    V 396
+    A 36 36 0 0 1 464 360
+    Z
+    M 512 588
+    A 36 36 0 1 0 512 660
+    A 36 36 0 1 0 512 588
+    Z
+  "/>
+</svg>

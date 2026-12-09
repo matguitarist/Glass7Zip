@@ -1,0 +1,155 @@
+name: Glass7Zip
+options:
+  bundleIdPrefix: com.glass7zip
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 434NVXAGUS
+    CODE_SIGNING_REQUIRED: "YES"
+    CODE_SIGNING_ALLOWED: "YES"
+    ENABLE_HARDENED_RUNTIME: "YES"
+archiveUTIs: &archiveUTIs
+  - org.7-zip.7-zip-archive
+  - public.zip-archive
+  - com.glass7zip.archive.zipx
+  - com.glass7zip.archive.rar
+  - public.tar-archive
+  - org.gnu.gnu-zip-archive
+  - org.gnu.gnu-zip-tar-archive
+  - public.bzip2-archive
+  - org.tukaani.xz-archive
+packages:
+  ProcessKit:
+    url: https://github.com/matguitarist/ProcessKit
+    from: 0.2.2
+  LogKit:
+    url: https://github.com/matguitarist/LogKit
+    from: 0.6.0
+  AppShellKit:
+    url: https://github.com/matguitarist/AppShellKit
+    from: 0.2.0
+  ArchiveKit:
+    url: https://github.com/matguitarist/ArchiveKit
+    from: 0.2.0
+targets:
+  Glass7Zip:
+    type: application
+    platform: macOS
+    sources:
+      - path: Glass7Zip
+      - path: Icon/AppIcon.icon
+      # Official 7-Zip console build (tools/update-7zz.sh), shipped in
+      # Contents/MacOS so users don't need Homebrew.
+      - path: Vendor/7zip/7zz
+        buildPhase:
+          copyFiles:
+            destination: executables
+        attributes: [CodeSignOnCopy]
+      - path: Vendor/7zip/License.txt
+        buildPhase: resources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Glass7Zip
+        CFBundleName: Glass7Zip
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: ""
+        LSMinimumSystemVersion: "26.0"
+        SUFeedURL: https://matguitarist.github.io/Glass7Zip/appcast.xml
+        SUPublicEDKey: __SPARKLE_PUBLIC_KEY__
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Compressed Archive
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            CFBundleTypeExtensions:
+              - "7z"
+              - zip
+              - zipx
+              - rar
+              - tar
+              - gz
+              - tgz
+              - bz2
+              - xz
+            LSItemContentTypes: *archiveUTIs
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.glass7zip.archive.zipx
+            UTTypeDescription: "Zipx Archive"
+            UTTypeConformsTo: [public.zip-archive]
+            UTTypeTagSpecification:
+              public.filename-extension: [zipx]
+          - UTTypeIdentifier: com.glass7zip.archive.rar
+            UTTypeDescription: "RAR Archive"
+            UTTypeConformsTo: [public.data, public.archive]
+            UTTypeTagSpecification:
+              public.filename-extension: [rar]
+    dependencies:
+      - target: Glass7ZipQuickLook
+        embed: true
+      - package: ProcessKit
+      - package: LogKit
+        product: LogKitUI
+      - package: AppShellKit
+        product: AppShellUpdates
+      - package: ArchiveKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.glass7zip.app
+        CODE_SIGN_ENTITLEMENTS: Glass7Zip/Glass7Zip.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  Glass7ZipQuickLook:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: QuickLookExtension/PreviewViewController.swift
+      - path: QuickLookExtension/LibarchiveReader.swift
+      - path: Glass7Zip/Models/ArchiveEntry.swift
+    info:
+      path: Generated/QuickLookExtension-Info.plist
+      properties:
+        CFBundleDisplayName: Glass7Zip Quick Look
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewViewController
+          NSExtensionAttributes:
+            QLSupportedContentTypes: *archiveUTIs
+            QLSupportsSearchableItems: false
+    entitlements:
+      path: Generated/QuickLookExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.glass7zip.app.QuickLookExtension
+        SWIFT_OBJC_BRIDGING_HEADER: QuickLookExtension/archive_shim.h
+        OTHER_LDFLAGS: -larchive
+
+  Glass7ZipTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Glass7Zip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.glass7zip.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  Glass7Zip:
+    build:
+      targets:
+        Glass7Zip: all
+        Glass7ZipTests: [test]
+    test:
+      targets:
+        - Glass7ZipTests

@@ -1,0 +1,777 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B6389E2F353D49D94906E84 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F2DBE05241E11674878B033 /* SettingsView.swift */; };
+		0C7BB997784B3E975777C025 /* ProcessKit in Frameworks */ = {isa = PBXBuildFile; productRef = C10E799FF4AC7E878C65A945 /* ProcessKit */; };
+		0EEE6E714F1D99D004030E65 /* 7zz in CopyFiles */ = {isa = PBXBuildFile; fileRef = 91F073D0F2F461845E5C32F6 /* 7zz */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		12C756327712D2D44FE95EF1 /* ToolbarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E421839CEDDDFBBAD2069D /* ToolbarContent.swift */; };
+		18C3557B9B3DAA7778470CC7 /* ArchiveEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E5A1DCEA7C3CCC2447DEC6 /* ArchiveEntry.swift */; };
+		28AF720C47C69796D89DDD62 /* ArchiveViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B8BE2F781D7B79966DE9A8B /* ArchiveViewModel.swift */; };
+		2B1DADC402DA207E52E1776E /* ArchiveIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78BD863FD99660BE243748AF /* ArchiveIndex.swift */; };
+		333A019E7803E12B8BE42F9E /* DragExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05DB7C6BE5CD42189EA5E2D5 /* DragExport.swift */; };
+		35834FAF4481BDD3F736BCAD /* AppShellUpdates in Frameworks */ = {isa = PBXBuildFile; productRef = F30A8667B86E12A7B87F843C /* AppShellUpdates */; };
+		403E2CB97CB5A324EC3E414D /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105BEFE006275642D39158F /* PreviewViewController.swift */; };
+		4AC4F8212F9637E0CC0FB041 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A1F9EB5A6BB63FFE1E50EA65 /* Localizable.xcstrings */; };
+		4B65F6E125E539A87C0BFC4C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1E2FEDAE58CB39A8F3AA0A /* ContentView.swift */; };
+		585FAA9809CAE68371284B10 /* QuickLookCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14732DE1D211D8F7BF7AC29 /* QuickLookCoordinator.swift */; };
+		651A2EAA4CCA3B5AC7F3F8C7 /* License.txt in Resources */ = {isa = PBXBuildFile; fileRef = 43AD6C1518833E589C8C77B5 /* License.txt */; };
+		833CC600A46C281FF9B13336 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A9ECBBF59E901EAC29FACE3 /* Assets.xcassets */; };
+		854109D7CD50BDFEED6FEEC0 /* StatusBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8968330261DAF702A4B561D1 /* StatusBarView.swift */; };
+		87F0C1F44D23D374DFE9D9A5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD671B57A417DAAF8A7B774C /* AppDelegate.swift */; };
+		9214B27319A73D06C03B37B1 /* Glass7ZipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEE11BC39A020BBAA3C5E5A /* Glass7ZipTests.swift */; };
+		9CA330C7F285DCB6FCECE9C7 /* ArchiveInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCEB37A8CD9B7548329F2E7 /* ArchiveInspectorView.swift */; };
+		A1F3F8752E42D060D3DD9703 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA3D3CB6204F44D40365FBDD /* SidebarView.swift */; };
+		A94AF0D0A889C997BF105AA8 /* ArchiveEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E5A1DCEA7C3CCC2447DEC6 /* ArchiveEntry.swift */; };
+		B28D54510352119556EA7FB7 /* Glass7ZipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14305CA93D1420FBB8E693CF /* Glass7ZipApp.swift */; };
+		BC252E45F101C855C07C8828 /* ArchiveTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C748AC480FFFB5310F92A2F /* ArchiveTableView.swift */; };
+		C7DA4CDF3E71DDC628255EFA /* Glass7ZipQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 255D3CED7325A913B4C0B9BD /* Glass7ZipQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CB12CAE8E0133A43DB8B0D34 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 442647023714FAF7AE74923E /* EmptyStateView.swift */; };
+		D9B953139A7BBF6BA1F33C7F /* LibarchiveReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3AFA41486F141177DD4B930 /* LibarchiveReader.swift */; };
+		DBEC5535BFB6B557319D1101 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 409A712B1C97EE29635072B2 /* AppIcon.icon */; };
+		DC54239BBEDED825C72EE9EC /* SevenZipService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E247BAFFCC42ACADBB55497 /* SevenZipService.swift */; };
+		DD683A73E5051B8381A0604E /* ArchiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = 816AD613B95B10059709C280 /* ArchiveKit */; };
+		E33724729B340D03A2C05543 /* TempWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C5B15650E641CAB13CD66C /* TempWorkspace.swift */; };
+		E3D8C5E91B3CD2ACD4AC1DCF /* LogKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 795E0FBEFC1B3F95DAE84F55 /* LogKitUI */; };
+		F1CE6B7495404C272579E4D4 /* FileIconCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F923F28307DBC4C6A4FF8D /* FileIconCache.swift */; };
+		F3396FA21707A0E5DB8AD250 /* ArchiveGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86CB8FF5BF897AEC0FD7D8A /* ArchiveGridView.swift */; };
+		FAD7C554842AAA54BCD0ABBB /* BreadcrumbBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0F690A6C97D046CD65F3867 /* BreadcrumbBar.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9B2A6A6CBC227744D3DA1A73 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D2BAA469049F1280ACDA5074 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4D22198E0718630F53542F0D;
+			remoteInfo = Glass7ZipQuickLook;
+		};
+		9B7B3246A412526EE76FF220 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D2BAA469049F1280ACDA5074 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5AE854579EDB7D89B8752614;
+			remoteInfo = Glass7Zip;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7BD16B9948C37B3B29C9DA73 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C7DA4CDF3E71DDC628255EFA /* Glass7ZipQuickLook.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA2D7E35B9FB1AD19DBC3A1B /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				0EEE6E714F1D99D004030E65 /* 7zz in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05DB7C6BE5CD42189EA5E2D5 /* DragExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragExport.swift; sourceTree = "<group>"; };
+		14305CA93D1420FBB8E693CF /* Glass7ZipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass7ZipApp.swift; sourceTree = "<group>"; };
+		1A9ECBBF59E901EAC29FACE3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1B8BE2F781D7B79966DE9A8B /* ArchiveViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveViewModel.swift; sourceTree = "<group>"; };
+		1C748AC480FFFB5310F92A2F /* ArchiveTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveTableView.swift; sourceTree = "<group>"; };
+		255D3CED7325A913B4C0B9BD /* Glass7ZipQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Glass7ZipQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E2B8D4B997C35CD0481ADDF /* Glass7Zip.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Glass7Zip.entitlements; sourceTree = "<group>"; };
+		3105BEFE006275642D39158F /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
+		409A712B1C97EE29635072B2 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		41C5B15650E641CAB13CD66C /* TempWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempWorkspace.swift; sourceTree = "<group>"; };
+		43AD6C1518833E589C8C77B5 /* License.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = License.txt; sourceTree = "<group>"; };
+		442647023714FAF7AE74923E /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		5BCEB37A8CD9B7548329F2E7 /* ArchiveInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveInspectorView.swift; sourceTree = "<group>"; };
+		63E421839CEDDDFBBAD2069D /* ToolbarContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarContent.swift; sourceTree = "<group>"; };
+		78BD863FD99660BE243748AF /* ArchiveIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveIndex.swift; sourceTree = "<group>"; };
+		7E247BAFFCC42ACADBB55497 /* SevenZipService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SevenZipService.swift; sourceTree = "<group>"; };
+		8968330261DAF702A4B561D1 /* StatusBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarView.swift; sourceTree = "<group>"; };
+		8C1E2FEDAE58CB39A8F3AA0A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		8F2DBE05241E11674878B033 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		91F073D0F2F461845E5C32F6 /* 7zz */ = {isa = PBXFileReference; path = 7zz; sourceTree = "<group>"; };
+		A14732DE1D211D8F7BF7AC29 /* QuickLookCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookCoordinator.swift; sourceTree = "<group>"; };
+		A1F9EB5A6BB63FFE1E50EA65 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B3AFA41486F141177DD4B930 /* LibarchiveReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibarchiveReader.swift; sourceTree = "<group>"; };
+		BB0D1C69E21F8F0FAEB7EF4B /* Glass7ZipTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Glass7ZipTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BFEE11BC39A020BBAA3C5E5A /* Glass7ZipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass7ZipTests.swift; sourceTree = "<group>"; };
+		C0E5A1DCEA7C3CCC2447DEC6 /* ArchiveEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveEntry.swift; sourceTree = "<group>"; };
+		C6F923F28307DBC4C6A4FF8D /* FileIconCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileIconCache.swift; sourceTree = "<group>"; };
+		CD671B57A417DAAF8A7B774C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		DA3D3CB6204F44D40365FBDD /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		E0F690A6C97D046CD65F3867 /* BreadcrumbBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreadcrumbBar.swift; sourceTree = "<group>"; };
+		E86CB8FF5BF897AEC0FD7D8A /* ArchiveGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveGridView.swift; sourceTree = "<group>"; };
+		FD4F5F33C180F0931AD0F00F /* Glass7Zip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Glass7Zip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4031B865D7442A02E78374B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C7BB997784B3E975777C025 /* ProcessKit in Frameworks */,
+				E3D8C5E91B3CD2ACD4AC1DCF /* LogKitUI in Frameworks */,
+				35834FAF4481BDD3F736BCAD /* AppShellUpdates in Frameworks */,
+				DD683A73E5051B8381A0604E /* ArchiveKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		38322ACEC75B0D1C5C24A29C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				05DB7C6BE5CD42189EA5E2D5 /* DragExport.swift */,
+				C6F923F28307DBC4C6A4FF8D /* FileIconCache.swift */,
+				A14732DE1D211D8F7BF7AC29 /* QuickLookCoordinator.swift */,
+				7E247BAFFCC42ACADBB55497 /* SevenZipService.swift */,
+				41C5B15650E641CAB13CD66C /* TempWorkspace.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		521C743F5F1D689329234C77 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FD4F5F33C180F0931AD0F00F /* Glass7Zip.app */,
+				255D3CED7325A913B4C0B9BD /* Glass7ZipQuickLook.appex */,
+				BB0D1C69E21F8F0FAEB7EF4B /* Glass7ZipTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5822E81C66D84768336FDCB7 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C0E5A1DCEA7C3CCC2447DEC6 /* ArchiveEntry.swift */,
+				78BD863FD99660BE243748AF /* ArchiveIndex.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7937E8EEF115BF25530BB999 /* QuickLookExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B3AFA41486F141177DD4B930 /* LibarchiveReader.swift */,
+				3105BEFE006275642D39158F /* PreviewViewController.swift */,
+			);
+			path = QuickLookExtension;
+			sourceTree = "<group>";
+		};
+		7CFF3422330B6F4817091AE3 /* Icon */ = {
+			isa = PBXGroup;
+			children = (
+				409A712B1C97EE29635072B2 /* AppIcon.icon */,
+			);
+			path = Icon;
+			sourceTree = "<group>";
+		};
+		8963BAB06A1F088D1D7FE153 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E86CB8FF5BF897AEC0FD7D8A /* ArchiveGridView.swift */,
+				5BCEB37A8CD9B7548329F2E7 /* ArchiveInspectorView.swift */,
+				1C748AC480FFFB5310F92A2F /* ArchiveTableView.swift */,
+				E0F690A6C97D046CD65F3867 /* BreadcrumbBar.swift */,
+				442647023714FAF7AE74923E /* EmptyStateView.swift */,
+				8F2DBE05241E11674878B033 /* SettingsView.swift */,
+				DA3D3CB6204F44D40365FBDD /* SidebarView.swift */,
+				8968330261DAF702A4B561D1 /* StatusBarView.swift */,
+				63E421839CEDDDFBBAD2069D /* ToolbarContent.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8FD8F40B8DD8C921F91AD191 = {
+			isa = PBXGroup;
+			children = (
+				AFCAD3AD3F53493569815932 /* Glass7Zip */,
+				7CFF3422330B6F4817091AE3 /* Icon */,
+				7937E8EEF115BF25530BB999 /* QuickLookExtension */,
+				F969BBDDB2018AA2DC5F11AE /* Tests */,
+				BD8F77F44AAB442F5EF4A98E /* Vendor */,
+				521C743F5F1D689329234C77 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AFCAD3AD3F53493569815932 /* Glass7Zip */ = {
+			isa = PBXGroup;
+			children = (
+				CD671B57A417DAAF8A7B774C /* AppDelegate.swift */,
+				1B8BE2F781D7B79966DE9A8B /* ArchiveViewModel.swift */,
+				1A9ECBBF59E901EAC29FACE3 /* Assets.xcassets */,
+				8C1E2FEDAE58CB39A8F3AA0A /* ContentView.swift */,
+				2E2B8D4B997C35CD0481ADDF /* Glass7Zip.entitlements */,
+				14305CA93D1420FBB8E693CF /* Glass7ZipApp.swift */,
+				A1F9EB5A6BB63FFE1E50EA65 /* Localizable.xcstrings */,
+				5822E81C66D84768336FDCB7 /* Models */,
+				38322ACEC75B0D1C5C24A29C /* Services */,
+				8963BAB06A1F088D1D7FE153 /* Views */,
+			);
+			path = Glass7Zip;
+			sourceTree = "<group>";
+		};
+		BD8F77F44AAB442F5EF4A98E /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				EE90751B28159BB1067A8B25 /* 7zip */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		EE90751B28159BB1067A8B25 /* 7zip */ = {
+			isa = PBXGroup;
+			children = (
+				91F073D0F2F461845E5C32F6 /* 7zz */,
+				43AD6C1518833E589C8C77B5 /* License.txt */,
+			);
+			path = 7zip;
+			sourceTree = "<group>";
+		};
+		F969BBDDB2018AA2DC5F11AE /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				BFEE11BC39A020BBAA3C5E5A /* Glass7ZipTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2842D5DD5384F4EECB2899E6 /* Glass7ZipTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94FB1640B611E8A748D00C6C /* Build configuration list for PBXNativeTarget "Glass7ZipTests" */;
+			buildPhases = (
+				0965DE0868AC658C9432D177 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2F89B8F7A4EED86BBEC48DF2 /* PBXTargetDependency */,
+			);
+			name = Glass7ZipTests;
+			packageProductDependencies = (
+			);
+			productName = Glass7ZipTests;
+			productReference = BB0D1C69E21F8F0FAEB7EF4B /* Glass7ZipTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4D22198E0718630F53542F0D /* Glass7ZipQuickLook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C10186FBB6A9904E666B8F0 /* Build configuration list for PBXNativeTarget "Glass7ZipQuickLook" */;
+			buildPhases = (
+				3078A5563060727AA3FC1F12 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Glass7ZipQuickLook;
+			packageProductDependencies = (
+			);
+			productName = Glass7ZipQuickLook;
+			productReference = 255D3CED7325A913B4C0B9BD /* Glass7ZipQuickLook.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5AE854579EDB7D89B8752614 /* Glass7Zip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 909930F1099DA7BC0D535C80 /* Build configuration list for PBXNativeTarget "Glass7Zip" */;
+			buildPhases = (
+				6C74FC386CAB5C3F96699ABB /* Sources */,
+				EC6233634AA0983C01021111 /* Resources */,
+				FA2D7E35B9FB1AD19DBC3A1B /* CopyFiles */,
+				4031B865D7442A02E78374B9 /* Frameworks */,
+				7BD16B9948C37B3B29C9DA73 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7358A97775A37087C689438 /* PBXTargetDependency */,
+			);
+			name = Glass7Zip;
+			packageProductDependencies = (
+				C10E799FF4AC7E878C65A945 /* ProcessKit */,
+				795E0FBEFC1B3F95DAE84F55 /* LogKitUI */,
+				F30A8667B86E12A7B87F843C /* AppShellUpdates */,
+				816AD613B95B10059709C280 /* ArchiveKit */,
+			);
+			productName = Glass7Zip;
+			productReference = FD4F5F33C180F0931AD0F00F /* Glass7Zip.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D2BAA469049F1280ACDA5074 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2842D5DD5384F4EECB2899E6 = {
+						DevelopmentTeam = 434NVXAGUS;
+						ProvisioningStyle = Automatic;
+					};
+					4D22198E0718630F53542F0D = {
+						DevelopmentTeam = 434NVXAGUS;
+						ProvisioningStyle = Automatic;
+					};
+					5AE854579EDB7D89B8752614 = {
+						DevelopmentTeam = 434NVXAGUS;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 224267761C7601AAE5A4FD2E /* Build configuration list for PBXProject "Glass7Zip" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				fr,
+			);
+			mainGroup = 8FD8F40B8DD8C921F91AD191;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2AB886490886688BA0B9A865 /* XCRemoteSwiftPackageReference "AppShellKit" */,
+				B01CEF8B4B07A97DEC65CAD3 /* XCRemoteSwiftPackageReference "ArchiveKit" */,
+				D960F1EFBFC8036522AAA10B /* XCRemoteSwiftPackageReference "LogKit" */,
+				FF79EDAF81C1E8C35F2368D1 /* XCRemoteSwiftPackageReference "ProcessKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 521C743F5F1D689329234C77 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5AE854579EDB7D89B8752614 /* Glass7Zip */,
+				4D22198E0718630F53542F0D /* Glass7ZipQuickLook */,
+				2842D5DD5384F4EECB2899E6 /* Glass7ZipTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EC6233634AA0983C01021111 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBEC5535BFB6B557319D1101 /* AppIcon.icon in Resources */,
+				833CC600A46C281FF9B13336 /* Assets.xcassets in Resources */,
+				651A2EAA4CCA3B5AC7F3F8C7 /* License.txt in Resources */,
+				4AC4F8212F9637E0CC0FB041 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0965DE0868AC658C9432D177 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9214B27319A73D06C03B37B1 /* Glass7ZipTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3078A5563060727AA3FC1F12 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18C3557B9B3DAA7778470CC7 /* ArchiveEntry.swift in Sources */,
+				D9B953139A7BBF6BA1F33C7F /* LibarchiveReader.swift in Sources */,
+				403E2CB97CB5A324EC3E414D /* PreviewViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6C74FC386CAB5C3F96699ABB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87F0C1F44D23D374DFE9D9A5 /* AppDelegate.swift in Sources */,
+				A94AF0D0A889C997BF105AA8 /* ArchiveEntry.swift in Sources */,
+				F3396FA21707A0E5DB8AD250 /* ArchiveGridView.swift in Sources */,
+				2B1DADC402DA207E52E1776E /* ArchiveIndex.swift in Sources */,
+				9CA330C7F285DCB6FCECE9C7 /* ArchiveInspectorView.swift in Sources */,
+				BC252E45F101C855C07C8828 /* ArchiveTableView.swift in Sources */,
+				28AF720C47C69796D89DDD62 /* ArchiveViewModel.swift in Sources */,
+				FAD7C554842AAA54BCD0ABBB /* BreadcrumbBar.swift in Sources */,
+				4B65F6E125E539A87C0BFC4C /* ContentView.swift in Sources */,
+				333A019E7803E12B8BE42F9E /* DragExport.swift in Sources */,
+				CB12CAE8E0133A43DB8B0D34 /* EmptyStateView.swift in Sources */,
+				F1CE6B7495404C272579E4D4 /* FileIconCache.swift in Sources */,
+				B28D54510352119556EA7FB7 /* Glass7ZipApp.swift in Sources */,
+				585FAA9809CAE68371284B10 /* QuickLookCoordinator.swift in Sources */,
+				0B6389E2F353D49D94906E84 /* SettingsView.swift in Sources */,
+				DC54239BBEDED825C72EE9EC /* SevenZipService.swift in Sources */,
+				A1F3F8752E42D060D3DD9703 /* SidebarView.swift in Sources */,
+				854109D7CD50BDFEED6FEEC0 /* StatusBarView.swift in Sources */,
+				E33724729B340D03A2C05543 /* TempWorkspace.swift in Sources */,
+				12C756327712D2D44FE95EF1 /* ToolbarContent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2F89B8F7A4EED86BBEC48DF2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5AE854579EDB7D89B8752614 /* Glass7Zip */;
+			targetProxy = 9B7B3246A412526EE76FF220 /* PBXContainerItemProxy */;
+		};
+		B7358A97775A37087C689438 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4D22198E0718630F53542F0D /* Glass7ZipQuickLook */;
+			targetProxy = 9B2A6A6CBC227744D3DA1A73 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		23C154F9090F47F97C48E37A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Generated/QuickLookExtension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Generated/QuickLookExtension-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-larchive";
+				PRODUCT_BUNDLE_IDENTIFIER = com.glass7zip.app.QuickLookExtension;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = QuickLookExtension/archive_shim.h;
+			};
+			name = Release;
+		};
+		4043E1723925F90B15B5DFC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 434NVXAGUS;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		409AA60EBFCF8CEEEC713601 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.glass7zip.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Glass7Zip.app/Contents/MacOS/Glass7Zip";
+			};
+			name = Debug;
+		};
+		57F3943807EB9264E6C525AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Generated/QuickLookExtension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Generated/QuickLookExtension-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-larchive";
+				PRODUCT_BUNDLE_IDENTIFIER = com.glass7zip.app.QuickLookExtension;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = QuickLookExtension/archive_shim.h;
+			};
+			name = Debug;
+		};
+		953F1F5DCA6216410E05ACCB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Glass7Zip/Glass7Zip.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Generated/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.glass7zip.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A49D7DAB5BD17C903B6068C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 434NVXAGUS;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D80BE589499BAD22DFC7A623 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.glass7zip.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Glass7Zip.app/Contents/MacOS/Glass7Zip";
+			};
+			name = Release;
+		};
+		E5A3E165444A8DD83F44F7E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Glass7Zip/Glass7Zip.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Generated/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.glass7zip.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		224267761C7601AAE5A4FD2E /* Build configuration list for PBXProject "Glass7Zip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A49D7DAB5BD17C903B6068C1 /* Debug */,
+				4043E1723925F90B15B5DFC7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C10186FBB6A9904E666B8F0 /* Build configuration list for PBXNativeTarget "Glass7ZipQuickLook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57F3943807EB9264E6C525AB /* Debug */,
+				23C154F9090F47F97C48E37A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		909930F1099DA7BC0D535C80 /* Build configuration list for PBXNativeTarget "Glass7Zip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E5A3E165444A8DD83F44F7E3 /* Debug */,
+				953F1F5DCA6216410E05ACCB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		94FB1640B611E8A748D00C6C /* Build configuration list for PBXNativeTarget "Glass7ZipTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				409AA60EBFCF8CEEEC713601 /* Debug */,
+				D80BE589499BAD22DFC7A623 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2AB886490886688BA0B9A865 /* XCRemoteSwiftPackageReference "AppShellKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/matguitarist/AppShellKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.0;
+			};
+		};
+		B01CEF8B4B07A97DEC65CAD3 /* XCRemoteSwiftPackageReference "ArchiveKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/matguitarist/ArchiveKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.0;
+			};
+		};
+		D960F1EFBFC8036522AAA10B /* XCRemoteSwiftPackageReference "LogKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/matguitarist/LogKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.6.0;
+			};
+		};
+		FF79EDAF81C1E8C35F2368D1 /* XCRemoteSwiftPackageReference "ProcessKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/matguitarist/ProcessKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		795E0FBEFC1B3F95DAE84F55 /* LogKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D960F1EFBFC8036522AAA10B /* XCRemoteSwiftPackageReference "LogKit" */;
+			productName = LogKitUI;
+		};
+		816AD613B95B10059709C280 /* ArchiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B01CEF8B4B07A97DEC65CAD3 /* XCRemoteSwiftPackageReference "ArchiveKit" */;
+			productName = ArchiveKit;
+		};
+		C10E799FF4AC7E878C65A945 /* ProcessKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF79EDAF81C1E8C35F2368D1 /* XCRemoteSwiftPackageReference "ProcessKit" */;
+			productName = ProcessKit;
+		};
+		F30A8667B86E12A7B87F843C /* AppShellUpdates */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2AB886490886688BA0B9A865 /* XCRemoteSwiftPackageReference "AppShellKit" */;
+			productName = AppShellUpdates;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D2BAA469049F1280ACDA5074 /* Project object */;
+}
