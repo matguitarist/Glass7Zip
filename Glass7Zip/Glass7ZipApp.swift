@@ -19,9 +19,6 @@ struct Glass7ZipApp: App {
     @State private var logModel = LogViewerModel(store: .app)
 
     init() {
-        #if DEBUG
-        AppUpdater.isAllowed = false
-        #endif
         _ = AppUpdater.shared
     }
 
