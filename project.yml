@@ -37,7 +37,7 @@ packages:
     from: 0.7.0
   AppShellKit:
     url: https://github.com/matguitarist/AppShellKit
-    from: 0.4.0
+    from: 0.4.1
   ArchiveKit:
     url: https://github.com/matguitarist/ArchiveKit
     from: 0.3.1
