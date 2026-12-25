@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Make the Xcode project from project.yml
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Unit tests
+        run: |
+          xcodebuild -project Glass7Zip.xcodeproj -scheme Glass7Zip -configuration Debug \
+            -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO test
+      - name: Build the app
+        run: |
+          xcodebuild -project Glass7Zip.xcodeproj -scheme Glass7Zip -configuration Release \
+            -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Check scripts
+        run: |
+          for f in tools/*.sh build.sh; do
+            [ -f "$f" ] || continue
+            if head -n 1 "$f" | grep -q bash; then
+              bash -n "$f"
+            else
+              zsh -n "$f"
+            fi
+          done
+          for f in tools/*.py; do
+            [ -f "$f" ] || continue
+            python3 -m py_compile "$f"
+          done
