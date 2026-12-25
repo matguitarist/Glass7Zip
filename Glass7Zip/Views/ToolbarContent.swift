@@ -26,44 +26,47 @@ struct ArchiveToolbarContent: ToolbarContent {
             .help("Go forward")
         }
 
-        ToolbarItem(placement: .primaryAction) {
-            Button {
-                model.openArchive()
-            } label: {
-                Label("Open…", systemImage: "folder.badge.plus")
+        // The builder in Xcode 26 takes 10 items at most, so these count as one.
+        Group {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    model.openArchive()
+                } label: {
+                    Label("Open…", systemImage: "folder.badge.plus")
+                }
+                .help("Open an existing archive")
             }
-            .help("Open an existing archive")
-        }
 
-        ToolbarItem(placement: .primaryAction) {
-            Button {
-                model.newArchive()
-            } label: {
-                Label("New…", systemImage: "doc.badge.plus")
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    model.newArchive()
+                } label: {
+                    Label("New…", systemImage: "doc.badge.plus")
+                }
+                .help("Create a new archive")
             }
-            .help("Create a new archive")
-        }
 
-        ToolbarSpacer(.fixed, placement: .primaryAction)
+            ToolbarSpacer(.fixed, placement: .primaryAction)
 
-        ToolbarItem(placement: .primaryAction) {
-            Button {
-                model.addFiles()
-            } label: {
-                Label("Add…", systemImage: "plus")
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    model.addFiles()
+                } label: {
+                    Label("Add…", systemImage: "plus")
+                }
+                .disabled(!model.canModify)
+                .help(model.archiveURL != nil && !model.isEditable ? "This archive format is read-only" : "Add files to this archive")
             }
-            .disabled(!model.canModify)
-            .help(model.archiveURL != nil && !model.isEditable ? "This archive format is read-only" : "Add files to this archive")
-        }
 
-        ToolbarItem(placement: .primaryAction) {
-            Button {
-                model.deleteSelected()
-            } label: {
-                Label("Delete Immediately", systemImage: "minus")
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    model.deleteSelected()
+                } label: {
+                    Label("Delete Immediately", systemImage: "minus")
+                }
+                .disabled(model.selection.isEmpty || !model.canModify)
+                .help("Permanently delete the selected items from this archive")
             }
-            .disabled(model.selection.isEmpty || !model.canModify)
-            .help("Permanently delete the selected items from this archive")
         }
 
         ToolbarSpacer(.fixed, placement: .primaryAction)
